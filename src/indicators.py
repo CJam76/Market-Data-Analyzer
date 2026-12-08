@@ -28,14 +28,18 @@ def calculate_sma(df: pd.DataFrame, window: int) -> pd.DataFrame:
 
     sma = df["Close"].rolling(window=window).mean()
 
-    sma_df = df.assign(sma=sma)
+    sma_df = df.assign(SMA=sma)
 
     return sma_df
 
 
 def calculate_ema(df: pd.DataFrame, window:int) -> pd.DataFrame:
 
-    ...
+    ema = df["Close"].ewm(span=window, adjust=False).mean()
+
+    ema_df = df.assign(EMA=ema)
+
+    return ema_df
 
 def calculate_volatility():
     ...
@@ -47,4 +51,4 @@ def calculate_rsi():
 
 if __name__ == "__main__":
     #print(calculate_returns(dl.load_market_data()))
-    print(calculate_sma(dl.load_market_data(), 5))
+    print(calculate_ema(dl.load_market_data(), 10))
