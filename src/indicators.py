@@ -35,9 +35,15 @@ def calculate_sma(df: pd.DataFrame, window: int) -> pd.DataFrame:
 
 def calculate_ema(df: pd.DataFrame, window:int) -> pd.DataFrame:
 
-    ema = df["Close"].ewm(span=window, adjust=False).mean()
+    # ema = df["Close"].ewm(span=window, adjust=False).mean()
 
-    ema_df = df.assign(EMA=ema)
+    # ema_df = df.assign(EMA=ema)
+    #
+    # Used dictionary unpacking in second implementation
+    ema_df = df.assign(**{
+        f'EMA_{span}': df['Close'].ewm(span=window, adjust=False).mean()
+        for span in df
+    })
 
     return ema_df
 
@@ -51,4 +57,4 @@ def calculate_rsi():
 
 if __name__ == "__main__":
     #print(calculate_returns(dl.load_market_data()))
-    print(calculate_ema(dl.load_market_data(), 10))
+    print(calculate_ema(dl.load_market_data(), 20))
